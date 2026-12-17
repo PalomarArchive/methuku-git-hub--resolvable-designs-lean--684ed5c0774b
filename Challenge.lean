@@ -38,7 +38,9 @@ def degree (G : Family n k) (U : Finset (Fin n)) : ℕ :=
   (G.filter fun T => U ⊆ T.val).card
 
 def delta (j : ℕ) (G : Family n k) : ℕ :=
-  (univ : Family n j).sup fun U => degree G U.val
+  @Finset.sup ℕ (Face n j)
+    (@Lattice.toSemilatticeSup ℕ (@DistribLattice.toLattice ℕ instDistribLatticeNat))
+    Nat.instOrderBot univ (fun U => degree G U.val)
 
 def covered (t : ℕ) (G : Family n k) : Family n t :=
   univ.filter fun e => 0 < degree G e.val

@@ -13,6 +13,10 @@ if (dep / name).read_text() != shared:
     raise SystemExit('Modified shared dependency')
 s = (root / 'ResolvableDesigns/Resolutions.lean').read_text()
 expected = shared.replace("module\n","module\n\npublic import Mathlib.Analysis.SpecialFunctions.Pow.Real\n",1)
+# Elaborate delta with the exact instance from the shared module, even under Pow.Real.
+expected = expected.replace("(univ : Family n j).sup fun U => degree G U.val", """@Finset.sup ℕ (Face n j)
+    (@Lattice.toSemilatticeSup ℕ (@DistribLattice.toLattice ℕ instDistribLatticeNat))
+    Nat.instOrderBot univ (fun U => degree G U.val)""")
 expected += '\n' + s[s.index('namespace Designs.Resolvable'):s.index('theorem forcing_success')]
 r = (root / 'ResolvableDesigns/Rounding.lean').read_text()
 expected += r[r.index('/-- The law is allowed'):r.index('theorem packing_hyp_of_laws')]

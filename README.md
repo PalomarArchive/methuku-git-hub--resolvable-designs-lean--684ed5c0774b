@@ -42,6 +42,6 @@ python3 scripts/check_challenge.py
 lake comparator
 ```
 
-[Challenge.lean](Challenge.lean) is an independent statement snapshot containing one intentional comparison hole. The script checks the snapshot against the pinned Git source, including the unchanged definitions of (2.1) and (2.2). No proof imports the challenge. The [Palomar submission guide](https://palomar-registry.org/how-to-submit) explains the separate import rules for the challenge and the solution.
+[Challenge.lean](Challenge.lean) is an independent statement snapshot containing one intentional comparison hole. The script checks the snapshot against the pinned Git source. The snapshot spells out the natural-number lattice instance in `delta` because the real-power import would otherwise select a different term. The comparison checks that the resulting definitions agree, including (2.1) and (2.2). No proof imports the challenge. The [Palomar submission guide](https://palomar-registry.org/how-to-submit) explains the separate import rules for the challenge and the solution.
 
-This is work in progress. There has been no Palomar submission. The final comparison should cover the unconditional target after the proof dependencies are discharged.
+Both the Lean kernel and NanoDa accepted this conditional statement in a local comparison with the sandbox disabled. This is work in progress. There has been no Palomar submission. The final comparison should cover the unconditional target after the proof dependencies are discharged.
