@@ -137,3 +137,14 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Omissions.masks
 #print axioms Designs.Resolvable.Omissions.Supports.unfolded
 #print axioms Designs.Resolvable.Omissions.prescribed_omissions
+#print axioms Designs.Resolvable.Exchange.core_law
+#print axioms Designs.Resolvable.Exchange.sample_ground
+#print axioms Designs.Resolvable.Exchange.realised_bound
+#print axioms Designs.Resolvable.Exchange.placement_cost
+#print axioms Designs.Resolvable.Exchange.joint_cost
+#print axioms Designs.Resolvable.Exchange.sample_extra
+#print axioms Designs.Resolvable.Exchange.conditional_union
+#print axioms Designs.Resolvable.Exchange.combine_switch
+#print axioms Designs.Resolvable.Exchange.Switches.root_degree
+#print axioms Designs.Resolvable.Exchange.Switches.degree
+#print axioms Designs.Resolvable.Exchange.independent_exchanges

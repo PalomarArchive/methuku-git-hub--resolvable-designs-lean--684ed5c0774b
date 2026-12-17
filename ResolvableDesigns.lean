@@ -11,3 +11,4 @@ public import ResolvableDesigns.Arrays
 public import ResolvableDesigns.BeforeCompletion
 public import ResolvableDesigns.TileSwitch
 public import ResolvableDesigns.OmissionLemma
+public import ResolvableDesigns.IndependentExchanges
