@@ -1,6 +1,16 @@
-# Hitting times for resolvable designs in Lean
+# Hitting times for resolvable designs in random hypergraphs
 
-This repository develops Paper II, *Hitting times for resolvable designs of fixed index*. **Theorem 1 is proved conditionally** at every strength $t\ge 1$. Paper I, Lemma 2 is proved unconditionally at the pinned revision. Paper II, Proposition 2 remains to be proved for the case $t\ge 2$. The formalization uses the same shared definitions and the full statement of Lemma I.2 from Paper I.
+**Paper II · Lean 4 formalization in progress**
+
+The Lean proof of Theorem 1 uses Lemma 2 of Paper I and Proposition 2 of Paper II. Lemma 2 is proved at the pinned revision. **Proposition 2 remains open for $t\ge 2$.** [Proof dependencies](#proof-dependencies) · [Lean statements](#exact-lean-statement) · [Progress on Proposition 2](#proposition-2)
+
+## Abstract
+
+A resolution of a design is a partition of its blocks into parallel classes, each of which partitions the point set. Fix integers $k>t\ge 1$ and $\lambda\ge 1$, and suppose that $k\mid n$ and the necessary divisibility conditions for the existence of a $t$-$(n,k,\lambda)$ design hold. Expose the $k$-subsets of an $n$-element set in a uniformly random order. We prove that, with high probability, a resolvable simple $t$-$(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. In particular, this determines the hitting time for Kirkman triple systems when $n\equiv 3\pmod{6}$.
+
+For $t\ge 2$ and any fixed $0<\varepsilon<1$, we show that with high probability some design present at this hitting time admits at least $r^{(1-\varepsilon)M}$ distinct resolutions, where $M$ is the number of blocks and $r$ is the number of blocks through a point. We also determine the sharp threshold and the limiting probability throughout the critical window in a binomial $k$-uniform hypergraph on $n$ vertices. For $t\ge 2$, the same limiting probability holds even when we impose this lower bound on the number of resolutions.
+
+The key step for $t\ge 2$ is to construct sparse packings such that every completion to a design of index $\lambda$ admits this many resolutions. We obtain such a completion at the hitting time using the prescribed-packing lemma from our companion paper.
 
 ## Proof dependencies
 
