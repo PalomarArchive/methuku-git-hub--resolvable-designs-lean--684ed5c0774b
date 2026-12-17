@@ -6,3 +6,4 @@ public import ResolvableDesigns.ColourTest
 public import ResolvableDesigns.Histories
 public import ResolvableDesigns.TwoStages
 public import ResolvableDesigns.ReserveLaw
+public import ResolvableDesigns.Boards

@@ -58,3 +58,17 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Greedy.Plan.draw
 #print axioms Designs.Resolvable.Greedy.scaled_plan
 #print axioms Designs.Resolvable.Greedy.reserve_law
+#print axioms Designs.Resolvable.Greedy.Draw.Spread.join
+#print axioms Designs.Resolvable.Greedy.proposition_after_reserve
+#print axioms Designs.Resolvable.Greedy.ticket_count
+#print axioms Designs.Resolvable.Greedy.colour_law_of_records
+#print axioms Designs.Resolvable.Greedy.colour_law_of_partial
+#print axioms Designs.Resolvable.Quota.exact_colouring
+#print axioms Designs.Resolvable.Quota.quota_colour
+#print axioms Designs.Resolvable.Quota.Regular.colour
+#print axioms Designs.Resolvable.reserve_colour
+#print axioms Designs.Resolvable.Paint.combine
+#print axioms Designs.Resolvable.Flexible.finish
+#print axioms Designs.Resolvable.Remainder.complete
+#print axioms Designs.Resolvable.law_of_ready
+#print axioms Designs.Resolvable.proposition_of_boards
