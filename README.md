@@ -6,7 +6,7 @@ This repository develops Paper II, *Hitting times for resolvable designs of fixe
 
 | Result | Lean declaration | Input |
 |---|---|---|
-| Lemma I.2 | [`Designs.Prescribing`](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/b59858750b3ccd98215effd6e5bf803197c9e84d/OrdinaryDesigns/Shared.lean) | The sole mathematical input from Paper I |
+| Lemma I.2 | [`Designs.Prescribing`](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/70e2bdbf46318acb507fe3a7f0d123fb9b69b796/OrdinaryDesigns/Shared.lean) | The sole mathematical input from Paper I |
 | Proposition 2 | [`PropositionTwo`](ResolvableDesigns/Proposition.lean) | Open construction of the forcing law |
 | Theorem 1 | [`main_of_prescribing_and_forcing`](ResolvableDesigns/TheoremOne.lean) | Lemma I.2 and Proposition 2 |
 
@@ -52,7 +52,7 @@ The construction in §§3–13 needed to prove Proposition 2 is outstanding. No 
 
 ## Building and checking
 
-[The Lake configuration](lakefile.toml) pins [Paper I](https://github.com/methuku-git-hub/ordinary-designs-lean/tree/b59858750b3ccd98215effd6e5bf803197c9e84d) as a Git dependency. Access to both private repositories is required. With that access and the pinned Lean toolchain, run
+[The Lake configuration](lakefile.toml) pins [Paper I](https://github.com/methuku-git-hub/ordinary-designs-lean/tree/70e2bdbf46318acb507fe3a7f0d123fb9b69b796) as a Git dependency. Access to both private repositories is required. With that access and the pinned Lean toolchain, run
 
 ```sh
 lake exe cache get
@@ -65,4 +65,10 @@ lake comparator
 
 [Challenge.lean](Challenge.lean) is an independent statement snapshot containing two intentional comparison holes. The script checks the snapshot against the pinned Git source. The snapshot spells out the natural-number lattice instance in `delta` because the real-power import would otherwise select a different term. The comparison checks that the resulting definitions agree, including (2.1) and (2.2). No proof imports the challenge. The [Palomar submission guide](https://palomar-registry.org/how-to-submit) explains the separate import rules for the challenge and the solution.
 
-Both the Lean kernel and NanoDa accepted both implications in a local comparison with the sandbox disabled. This is work in progress. There has been no Palomar submission. The final comparison should cover the unconditional target after the proof dependencies are discharged.
+The Lean kernel and NanoDa accepted both implications in a local comparison with the sandbox disabled. This is work in progress. There has been no Palomar submission. The final comparison should cover the unconditional target after the proof dependencies are discharged.
+
+## Review and registration
+
+The Lean development was written with OpenAI Codex from the supplied English manuscript. The comparisons concern the conditional statements above. Mathematical review against the manuscript remains a separate task.
+
+When the proof of Lemma I.2 is available, pin the Paper I commit exporting that proof. The current private repository has no release licence or final submission metadata.

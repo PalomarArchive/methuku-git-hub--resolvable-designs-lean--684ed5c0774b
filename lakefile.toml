@@ -1,6 +1,6 @@
 name = "ResolvableDesigns"
 version = "0.1.0"
-defaultTargets = ["Solution"]
+defaultTargets = ["Solution", "ResolvableDesigns"]
 
 [[require]]
 name = "mathlib"
@@ -10,7 +10,7 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[require]]
 name = "OrdinaryDesigns"
 git = "https://github.com/methuku-git-hub/ordinary-designs-lean.git"
-rev = "b59858750b3ccd98215effd6e5bf803197c9e84d"
+rev = "70e2bdbf46318acb507fe3a7f0d123fb9b69b796"
 
 [[lean_lib]]
 name = "ResolvableDesigns"

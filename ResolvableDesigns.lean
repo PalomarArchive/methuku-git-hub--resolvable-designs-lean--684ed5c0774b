@@ -1,3 +1,3 @@
 module
 
-public import ResolvableDesigns.Application
+public import ResolvableDesigns.TheoremOne
