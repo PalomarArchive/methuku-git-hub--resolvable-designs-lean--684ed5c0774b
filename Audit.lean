@@ -104,3 +104,10 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Exchange.placement
 #print axioms Designs.Resolvable.Exchange.Tiles.Core.resolve
 #print axioms Designs.Resolvable.Exchange.Tiles.Core.switches_small
+#print axioms Designs.Resolvable.Entropy.eventually_large
+#print axioms Designs.Resolvable.Entropy.Large.rebate_le
+#print axioms Designs.Resolvable.Entropy.code_mass
+#print axioms Designs.Resolvable.Entropy.offer_bound
+#print axioms Designs.Resolvable.Entropy.cross_entropy
+#print axioms Designs.Resolvable.Entropy.Large.cost
+#print axioms Designs.Resolvable.Entropy.soft

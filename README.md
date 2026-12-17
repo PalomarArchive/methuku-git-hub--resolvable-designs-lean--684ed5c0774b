@@ -96,6 +96,14 @@ For the small coefficient in §13, [TwoStages](ResolvableDesigns/TwoStages.lean)
 
 [PastSpread](ResolvableDesigns/PastSpread.lean) and [StageUnion](ResolvableDesigns/StageUnion.lean) combine successive bounds without an independence assumption. [OutputLaw](ResolvableDesigns/OutputLaw.lean) collects histories giving the same output and normalises after restricting to successful histories. [Histories](ResolvableDesigns/Histories.lean) applies these estimates to the reserve, central blocks and batches. The coefficient can be chosen arbitrarily small if the construction supplies these hypotheses.
 
+### Permutation estimate
+
+[PermutationEstimate](ResolvableDesigns/PermutationEstimate.lean) proves the permutation lemma in §4. Given any $\sigma>0$, for all sufficiently large $q$ the sum of the relative entropies of the row marginals, multiplied by $1-\sigma$, is at most the relative entropy of the law on permutations. Each reference law is uniform.
+
+[CodeMass](ResolvableDesigns/CodeMass.lean) exposes the images of a permutation in a fixed order. At each row the code assigns mass in proportion to its marginal on the symbols still available. The total mass over all permutations is at most one. [OfferMean](ResolvableDesigns/OfferMean.lean) averages the available mass over the order by interchanging two rows. [OfferLog](ResolvableDesigns/OfferLog.lean) and [CrossEntropy](ResolvableDesigns/CrossEntropy.lean) deduce the logarithmic inequality on the support of the law. [RankDefect](ResolvableDesigns/RankDefect.lean) bounds the error in the tangent approximation using a harmonic sum and an elementary lower bound on relative entropy. [RowDefect](ResolvableDesigns/RowDefect.lean) sums the estimate, cancelling the linear term in each row.
+
+The permutation estimate is one input to the counting argument for prescribed omissions. The construction of the family with these omissions remains open.
+
 ### Local exchanges
 
 [TileSwitch](ResolvableDesigns/TileSwitch.lean) gives a conditional construction for §6 using smaller tiles. Each tile has two parts of size $k-1$ and two single points. At an active tile, adjoining one root to each large part gives two blocks. The two orientations exchange the colours on the large parts while the omissions at the single points stay fixed. [ExchangeTile](ResolvableDesigns/ExchangeTile.lean) gives a path of five omission patterns joining the orientations. Consecutive patterns differ on one whole block. At an inactive tile that block can fill the changing omissions in either pattern.
