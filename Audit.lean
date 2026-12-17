@@ -166,3 +166,11 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Batches.price_bound
 #print axioms Designs.Resolvable.Batches.schedule_law
 #print axioms Designs.Resolvable.Batches.Realises.answers
+#print axioms Designs.Resolvable.ArrayPlan.grids
+#print axioms Designs.Resolvable.ArrayPlan.spare_arrays
+#print axioms Designs.Resolvable.ArrayPlan.Lists.robust
+#print axioms Designs.Resolvable.ArrayPlan.Lists.provision
+#print axioms Designs.Resolvable.ArrayPlan.Lists.layout
+#print axioms Designs.Resolvable.ArrayPlan.Lists.large
+#print axioms Designs.Resolvable.ArrayPlan.Extension.construct
+#print axioms Designs.Resolvable.ArrayPlan.proposition_of_extension
