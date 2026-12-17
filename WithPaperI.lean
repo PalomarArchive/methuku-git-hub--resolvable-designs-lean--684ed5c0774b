@@ -1,6 +1,6 @@
 module
 
-public import Solution
+public import ResolvableSolution
 public import OrdinaryDesigns.LemmaTwo
 
 public section

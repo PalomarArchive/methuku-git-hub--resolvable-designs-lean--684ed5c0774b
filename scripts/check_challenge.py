@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import subprocess
+import os
 import sys
 root = Path(__file__).resolve().parents[1]
 dep = root / '.lake/packages/OrdinaryDesigns'
@@ -49,8 +50,19 @@ theorem corollaryThree : ResolvableMain → Window ∧ SharpThreshold := by
 end
 end Designs.Resolvable
 """
-path = root / "Challenge.lean"
+path = root / "ResolvableChallenge.lean"
 if sys.argv[1:] == ["--write"]:
     path.write_text(expected)
 if path.read_text() != expected:
-    raise SystemExit('Challenge differs from the definitions. Inspect before regenerating.')
+    raise SystemExit('ResolvableChallenge differs from the definitions. Inspect before regenerating.')
+
+# When invoked via lake env, check which source files the verifier will see.
+if 'LEAN_SRC_PATH' in os.environ:
+    paths = os.environ['LEAN_SRC_PATH'].split(os.pathsep)
+    config = json.loads((root / 'comparator.json').read_text())
+    for key in ['challenge_module', 'solution_module']:
+        source = config[key].replace('.', '/') + '.lean'
+        found = next((Path(base) / source for base in paths if (Path(base) / source).is_file()), None)
+        if found is None or found.is_symlink() or found.resolve() != root / source:
+            raise SystemExit(f'{source} is missing or shadowed by another package')
+        print(f'Resolved {source} in this project')

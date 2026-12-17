@@ -1,6 +1,6 @@
 name = "ResolvableDesigns"
 version = "0.1.0"
-defaultTargets = ["Solution", "ResolvableDesigns"]
+defaultTargets = ["ResolvableSolution", "ResolvableDesigns"]
 
 [[require]]
 name = "mathlib"
@@ -16,10 +16,10 @@ rev = "d3d738394250bceb411b56f2956e947066128d3f"
 name = "ResolvableDesigns"
 
 [[lean_lib]]
-name = "Challenge"
+name = "ResolvableChallenge"
 
 [[lean_lib]]
-name = "Solution"
+name = "ResolvableSolution"
 
 [[lean_lib]]
 name = "WithPaperI"

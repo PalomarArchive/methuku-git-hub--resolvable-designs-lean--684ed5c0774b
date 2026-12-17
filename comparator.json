@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "ResolvableChallenge",
+  "solution_module": "ResolvableSolution",
   "theorem_names": ["Designs.Resolvable.propositionTwo", "Designs.Resolvable.theoremOne", "Designs.Resolvable.corollaryThree"],
   "definition_names": [],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],

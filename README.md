@@ -16,14 +16,14 @@ The key step for $t\ge 2$ is to construct sparse packings such that every comple
 
 ## Proof dependencies
 
-[Solution.lean](Solution.lean) states the dependence on Lemma I.2 explicitly. [WithPaperI.lean](WithPaperI.lean) supplies its proof directly and gives the unconditional conclusions.
+[ResolvableSolution.lean](ResolvableSolution.lean) states the dependence on Lemma I.2 explicitly. [WithPaperI.lean](WithPaperI.lean) supplies its proof directly and gives the unconditional conclusions.
 
 | Result | Lean declaration | Mathematical input |
 |---|---|---|
 | Lemma I.2 | [`Designs.lemmaTwo`](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/d3d738394250bceb411b56f2956e947066128d3f/OrdinaryDesigns/LemmaTwo.lean) | Proved in Paper I |
 | Proposition 2 | [`propositionTwo`](ResolvableDesigns/ThinGrid.lean) | None |
-| Theorem 1 | [`theoremOne`](Solution.lean) | Lemma I.2 and the proof of Proposition 2 above |
-| Corollary 3 | [`corollaryThree`](Solution.lean) | Theorem 1 alone |
+| Theorem 1 | [`theoremOne`](ResolvableSolution.lean) | Lemma I.2 and the proof of Proposition 2 above |
+| Corollary 3 | [`corollaryThree`](ResolvableSolution.lean) | Theorem 1 alone |
 
 ## The mathematical statement
 
@@ -39,7 +39,7 @@ For $k>t\ge 2$ and $0<\gamma<1$, the goal for an increment $v$ is a design havin
 
 ## Exact Lean statement
 
-[Solution.lean](Solution.lean) proves the following three statements in `Designs.Resolvable`.
+[ResolvableSolution.lean](ResolvableSolution.lean) proves the following three statements in `Designs.Resolvable`.
 
 ```lean
 theorem propositionTwo : PropositionTwo := Layout.propositionTwo
@@ -232,12 +232,12 @@ The proof of the count only needs to record colours outside the prepared packing
 lake exe cache get
 lake build
 lake env lean Audit.lean
-lake env leanchecker -v ResolvableDesigns OrdinaryDesigns.Shared Solution
-python3 scripts/check_challenge.py
+lake env leanchecker -v ResolvableDesigns OrdinaryDesigns.Shared ResolvableSolution
+lake env python3 scripts/check_challenge.py
 lake comparator
 ```
 
-[Challenge.lean](Challenge.lean) is an independent statement snapshot containing three intentional comparison holes. The script checks the snapshot against the pinned Git source. The snapshot spells out the natural-number lattice instance in `delta` because the real-power import would otherwise select a different term. The comparison checks that the resulting definitions agree, including (2.1) and (2.2). No proof imports the challenge. The [Palomar submission guide](https://palomar-registry.org/how-to-submit) explains the separate import rules for the challenge and the solution.
+[ResolvableChallenge.lean](ResolvableChallenge.lean) is an independent statement snapshot containing three intentional comparison holes. The script checks the snapshot against the pinned Git source. It also checks that Lake resolves both comparison modules in this repository. Their names are distinct from Paper I’s comparison modules. The snapshot spells out the natural-number lattice instance in `delta` because the real-power import would otherwise select a different term. The comparison checks that the resulting definitions agree, including (2.1) and (2.2). No proof imports the challenge. The [Palomar submission guide](https://palomar-registry.org/how-to-submit) explains the separate import rules for the challenge and the solution.
 
 The targets are Proposition 2, Theorem 1 assuming Lemma I.2, and Corollary 3 assuming Theorem 1. The separate build of [WithPaperI](#using-the-proof-from-paper-i) checks the unconditional results without adding Paper I’s proof to the default comparison. The local comparator uses the Lean kernel and NanoDa with the sandbox disabled. This does not establish a hosted verification time.
 

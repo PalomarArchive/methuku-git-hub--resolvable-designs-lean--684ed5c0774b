@@ -1,6 +1,6 @@
 module
 
-import Solution
+import ResolvableSolution
 import ResolvableDesigns
 
 #check Designs.Resolvable.applyLemmaI2
