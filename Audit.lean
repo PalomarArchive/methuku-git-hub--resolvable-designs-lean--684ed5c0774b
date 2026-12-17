@@ -188,3 +188,17 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Centres.Plans.central
 #print axioms Designs.Resolvable.Centres.Deterministic.central
 #print axioms Designs.Resolvable.Centres.proposition_of_deterministic
+#print axioms Designs.Resolvable.Routing.Graph.integral
+#print axioms Designs.Resolvable.Routing.Graph.round_flow
+#print axioms Designs.Resolvable.Routing.Graph.split_layers
+#print axioms Designs.Resolvable.Routing.Balanced.split
+#print axioms Designs.Resolvable.Routing.Balanced.full_product
+#print axioms Designs.Resolvable.Routing.Expansion.sparse_graph
+#print axioms Designs.Resolvable.Routing.Graph.bisect
+#print axioms Designs.Resolvable.Routing.Traffic.divide
+#print axioms Designs.Resolvable.Routing.cube
+#print axioms Designs.Resolvable.Routing.Cube.group_rectangles
+#print axioms Designs.Resolvable.Routing.blend
+#print axioms Designs.Resolvable.Routing.group_split
+#print axioms Designs.Resolvable.Routing.regional
+#print axioms Designs.Resolvable.Routing.decompose

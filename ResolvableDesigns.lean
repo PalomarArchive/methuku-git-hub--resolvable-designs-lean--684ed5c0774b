@@ -19,3 +19,5 @@ public import ResolvableDesigns.BatchColours
 public import ResolvableDesigns.FromExtension
 public import ResolvableDesigns.FromRequests
 public import ResolvableDesigns.DeterministicPlan
+public import ResolvableDesigns.GroupRectangles
+public import ResolvableDesigns.BlockProducts
