@@ -207,3 +207,11 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Rectangles.padded_frame
 #print axioms Designs.Resolvable.Rectangles.Padded.fold
 #print axioms Designs.Resolvable.Rectangles.rectangle_list
+#print axioms Designs.Resolvable.Requests.Local.mult
+#print axioms Designs.Resolvable.Requests.Thin.sparse
+#print axioms Designs.Resolvable.Select.plan_of_offers
+#print axioms Designs.Resolvable.Select.make_one
+#print axioms Designs.Resolvable.Select.make_rest
+#print axioms Designs.Resolvable.Select.Script.Good.install
+#print axioms Designs.Resolvable.Select.Ready.draw
+#print axioms Designs.Resolvable.Select.proposition_of_symbolic
