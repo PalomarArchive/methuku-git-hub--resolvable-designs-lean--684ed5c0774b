@@ -22,7 +22,14 @@ r = (root / 'ResolvableDesigns/Rounding.lean').read_text()
 expected += r[r.index('/-- The law is allowed'):r.index('theorem packing_hyp_of_laws')]
 a = (root / 'ResolvableDesigns/Application.lean').read_text()
 expected += a[a.index('/-- Paper II (1.4)'):a.index('theorem scheduled_of_prescribing')]
+prop = (root / 'ResolvableDesigns/Proposition.lean').read_text()
+expected += prop[prop.index("/-- Paper II, Proposition 2"):prop.index("theorem many_of_count")]
+main = (root / 'ResolvableDesigns/Schedule.lean').read_text()
+expected += main[main.index("/-- The resolution count"):main.index("theorem to_goal")]
 expected += """theorem applyLemmaI2 : Prescribing → ScheduledResolutions := by
+  sorry
+
+theorem theoremOne : Prescribing → PropositionTwo → ResolvableMain := by
   sorry
 
 end

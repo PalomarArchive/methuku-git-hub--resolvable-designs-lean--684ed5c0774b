@@ -7,10 +7,10 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "cd77dee20e3d8a9cfe357e70b5cb1653981e2df9",
+      "rev": "b59858750b3ccd98215effd6e5bf803197c9e84d",
       "name": "OrdinaryDesigns",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "cd77dee20e3d8a9cfe357e70b5cb1653981e2df9",
+      "inputRev": "b59858750b3ccd98215effd6e5bf803197c9e84d",
       "inherited": false,
       "configFile": "lakefile.toml"
     },

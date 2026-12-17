@@ -191,7 +191,50 @@ def ScheduledResolutions : Prop :=
         (∀ i, ForcingLaws t (step a i) J K (Many (n := n) (k := k) t (step a i) γ)) →
         ∃ Φ : Rules n k a, Except u F (Success t a (fun i => Many t (step a i) γ) Φ)
 
+/-- Paper II, Proposition 2. The weights run over the positive support.
+The last clause is required of every design containing each outcome. -/
+def PropositionTwo : Prop :=
+  ∀ k t v : ℕ, k > t → 2 ≤ t → 1 ≤ v →
+    ∀ ν ε γ : ℝ, 0 < ν → 0 < ε → 0 < γ → γ < 1 →
+      ∃ η : ℝ, 0 < η ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, k ∣ n → Admissible n k t v →
+      ∀ F : Family n k, (delta 1 F : ℝ) ≤ η * (n : ℝ)^(k-1) →
+        ∃ S : Finset (Family n k), ∃ w : S → ℝ,
+          (∀ i, 0 < w i) ∧ (∑ i, w i = 1) ∧
+          (∀ T : Family n k, (∑ i : S with T ⊆ i.val, w i) ≤
+            (ε / (n : ℝ)^d k t)^T.card) ∧
+          (∀ i : S, IsPacking t i.val ∧ Disjoint i.val F ∧
+            (delta (t-1) i.val : ℝ) ≤ ν * n ∧
+            ∀ D, IsDesign t v D → i.val ⊆ D →
+              (classes n k t v : ℝ) ^ ((1-γ) * blocks n k t v : ℝ) ≤ (resolutionCount D : ℝ))
+
+/-- The resolution count is only required at strength at least two. -/
+def Target (t v : ℕ) (γ : ℝ) (D : Family n k) : Prop :=
+  ResolvableDesign t v D ∧ (2 ≤ t → Many t v γ D)
+
+def HasResolution (t v : ℕ) (G : Family n k) := ∃ D ⊆ G, ResolvableDesign t v D
+
+def Hits (t h : ℕ) (w : History n k) : Prop :=
+  ∀ v : ℕ, 1 ≤ v → v ≤ h → Admissible n k t v →
+    ∃ j, First w (HasResolution t v) j ∧ Tau t v w j
+
+def Goal (t : ℕ) (γ : ℝ) (a : Schedule h) (Φ : Rules n k a) (w : History n k) :=
+  Success t a (fun i => Target t (step a i) γ) Φ w
+
+/-- Paper II, Theorem 1. The same rules work for all requested error bounds. -/
+def ResolvableMain : Prop :=
+  ∀ k t h : ℕ, k > t → t ≥ 1 → h ≥ 1 →
+  ∀ γ : ℝ, 0 < γ → γ < 1 →
+    ∃ η : ℝ, 0 < η ∧
+    ∃ Φ : (n : ℕ) → Family n k → (a : Schedule h) → Rules n k a,
+      ∀ u : ℕ, 1 ≤ u → ∃ n₀ : ℕ, n₀ ≥ k ∧ ∀ n ≥ n₀, k ∣ n →
+        ∀ F : Family n k, (delta t F : ℝ) ≤ η * B n k t →
+          Except u F fun w =>
+            Hits t h w ∧ ∀ a : Schedule h, Valid n k t a → Goal t γ a (Φ n F a) w
+
 theorem applyLemmaI2 : Prescribing → ScheduledResolutions := by
+  sorry
+
+theorem theoremOne : Prescribing → PropositionTwo → ResolvableMain := by
   sorry
 
 end
