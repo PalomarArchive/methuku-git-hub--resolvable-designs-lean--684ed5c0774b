@@ -1,5 +1,7 @@
 # Hitting times for resolvable designs in random hypergraphs
 
+*Dong Yeap Kang, Hyunwoo Lee and Abhishek Methuku*
+
 **Paper II · Lean 4 formalization in progress**
 
 The Lean proof of Theorem 1 uses Lemma 2 of Paper I and Proposition 2 of Paper II. Lemma 2 is proved at the pinned revision. **Proposition 2 remains open for $t\ge 2$.** [Proof dependencies](#proof-dependencies) · [Lean statements](#exact-lean-statement) · [Progress on Proposition 2](#proposition-2)
