@@ -20,7 +20,7 @@ The key step for $t\ge 2$ is to construct sparse packings such that every comple
 
 | Result | Lean declaration | Mathematical input |
 |---|---|---|
-| Lemma I.2 | [`Designs.lemmaTwo`](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/d3d738394250bceb411b56f2956e947066128d3f/OrdinaryDesigns/LemmaTwo.lean) | Proved in Paper I |
+| Lemma I.2 | [`Designs.lemmaTwo`](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/e4a4edc70aa6726e2ad593f347c168ab0da0a26c/OrdinaryDesigns/LemmaTwo.lean) | Proved in Paper I |
 | Proposition 2 | [`propositionTwo`](ResolvableDesigns/ThinGrid.lean) | None |
 | Theorem 1 | [`theoremOne`](ResolvableSolution.lean) | Lemma I.2 and the proof of Proposition 2 above |
 | Corollary 3 | [`corollaryThree`](ResolvableSolution.lean) | Theorem 1 alone |
@@ -57,7 +57,7 @@ The intermediate statement [`ScheduledResolutions`](ResolvableDesigns/Applicatio
 
 ### Using the proof from Paper I
 
-The default build imports [the shared definitions and statement](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/d3d738394250bceb411b56f2956e947066128d3f/OrdinaryDesigns/Shared.lean) so that Paper II can be checked separately. The additional target [WithPaperI](WithPaperI.lean) imports the proof of Lemma I.2. It uses the same `Designs.Prescribing` with no translation.
+The default build imports [the shared definitions and statement](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/e4a4edc70aa6726e2ad593f347c168ab0da0a26c/OrdinaryDesigns/Shared.lean) so that Paper II can be checked separately. The additional target [WithPaperI](WithPaperI.lean) imports the proof of Lemma I.2. It uses the same `Designs.Prescribing` with no translation.
 
 ```lean
 theorem resolvable : ResolvableMain := theoremOne Designs.lemmaTwo
@@ -226,7 +226,7 @@ The proof of the count only needs to record colours outside the prepared packing
 
 ## Building and checking
 
-[The Lake configuration](lakefile.toml) pins [Paper I](https://github.com/methuku-git-hub/ordinary-designs-lean/tree/d3d738394250bceb411b56f2956e947066128d3f) as a Git dependency. Access to both private repositories is required. With that access and the pinned Lean toolchain, run
+[The Lake configuration](lakefile.toml) pins [Paper I](https://github.com/methuku-git-hub/ordinary-designs-lean/tree/e4a4edc70aa6726e2ad593f347c168ab0da0a26c) as a Git dependency. With the pinned Lean toolchain and access to both repositories, run
 
 ```sh
 lake exe cache get
@@ -241,8 +241,10 @@ lake comparator
 
 The targets are Proposition 2, Theorem 1 assuming Lemma I.2, and Corollary 3 assuming Theorem 1. The separate build of [WithPaperI](#using-the-proof-from-paper-i) checks the unconditional results without adding Paper I’s proof to the default comparison. The local comparator uses the Lean kernel and NanoDa with the sandbox disabled. This does not establish a hosted verification time.
 
-## Review and registration
+## Formalization and review
 
-The Lean development was written with OpenAI Codex from the supplied English manuscript. The proof uses alternative arguments for local exchanges, routing and the final correction, as described above. Mathematical review against the manuscript remains a separate task. There has been no Palomar submission.
+Abhishek Methuku is the formalizer and maintainer of this Lean project. The authors of the mathematical paper are Dong Yeap Kang, Hyunwoo Lee and Abhishek Methuku.
 
-The current private repository has no release licence or final submission metadata.
+OpenAI Codex developed the Lean proofs from the supplied English manuscript under human direction, compared the statements, ran local checks and prepared this guide. The proofs of local exchanges, routing and the final correction use alternative arguments, as described above. Independent human review of the correspondence with the manuscript has not been recorded.
+
+The Lean code is released under the [Apache License 2.0](LICENSE). [Project metadata](formalization.yaml) records the mathematical sources, the scope of the formalization and the role of automation. Local checks are separate from [Palomar verification](https://palomar-registry.org/how-to-submit).

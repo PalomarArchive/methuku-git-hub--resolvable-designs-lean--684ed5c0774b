@@ -1,0 +1,105 @@
+version: "v0.4"
+project:
+  name: "Hitting times for resolvable designs in random hypergraphs"
+  description: |-
+    A resolution of a design is a partition of its blocks into parallel classes, each of which partitions the point set. Fix integers $k>t\ge 1$ and $\lambda\ge 1$, and suppose that $k\mid n$ and the necessary divisibility conditions for the existence of a $t\text{-}(n,k,\lambda)$ design hold. Expose the $k$-subsets of an $n$-element set in a uniformly random order. We prove that, with high probability, a resolvable simple $t\text{-}(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. In particular, this determines the hitting time for Kirkman triple systems when $n\equiv 3\pmod{6}$.
+
+    For $t\ge 2$ and any fixed $0<\varepsilon<1$, we show that with high probability some design present at this hitting time admits at least $r^{(1-\varepsilon)M}$ distinct resolutions, where $M$ is the number of blocks and $r$ is the number of blocks through a point. We also determine the sharp threshold and the limiting probability throughout the critical window in a binomial $k$-uniform hypergraph on $n$ vertices. For $t\ge 2$, the same limiting probability holds even when we impose this lower bound on the number of resolutions.
+
+    The key step for $t\ge 2$ is to construct sparse packings such that every completion to a design of index $\lambda$ admits this many resolutions. We obtain such a completion at the hitting time using the prescribed-packing lemma from our companion paper.
+  authors: ["Abhishek Methuku"]
+  responsible_maintainers: ["Abhishek Methuku"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B05", "05C65", "05C80"]
+sources:
+  - title: "Hitting times for resolvable designs in random hypergraphs"
+    authors: ["Dong Yeap Kang", "Hyunwoo Lee", "Abhishek Methuku"]
+    type: "paper"
+    relationship: "formalizes"
+    id: "Manuscript TeX source SHA-256 881b4dfde8b5e4ed04a234c345d32c4d805ca5fe7a9ec32f3d15a18d3e969b62"
+    location: "Proposition 2 in Section 2.1, Theorem 1 on page 3 and Corollary 3 on page 6."
+    note: >-
+      The title, abstract and byline were supplied separately from the
+      English manuscript used for the proofs.
+  - title: "Hitting times for designs in random hypergraphs"
+    authors: ["Dong Yeap Kang", "Hyunwoo Lee", "Abhishek Methuku"]
+    type: "paper"
+    relationship: "other"
+    id: "Manuscript TeX source SHA-256 2db895da344cb9b0f6676a65f5a9038cfd5e9af73ec42a5aa393823c01301b55"
+    location: "Lemma 2 on page 5, called Lemma I.2 on page 4 of the second paper."
+    note: "The only result used from the companion paper is the prescribed-packing lemma."
+related_formalizations:
+  - id: "https://github.com/methuku-git-hub/ordinary-designs-lean/tree/e4a4edc70aa6726e2ad593f347c168ab0da0a26c"
+    relationship: "builds-on"
+    note: >-
+      The default proof imports OrdinaryDesigns.Shared. WithPaperI uses
+      Designs.lemmaTwo from OrdinaryDesigns.LemmaTwo at this exact revision.
+status:
+  scope: >-
+    Proposition 2 proves a spread law on packings that force the resolution count in
+    every completion. The comparison proves this proposition unconditionally, Theorem 1
+    assuming only Lemma I.2 and Corollary 3 assuming only Theorem 1. Theorem 1 includes
+    schedules and simultaneous hitting times, and Corollary 3 includes existence of a
+    resolvable design and the stronger resolution count for strength at least two.
+    WithPaperI discharges the sole cross-paper premise and exports both conclusions
+    unconditionally.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex developed Lean 4 proofs from the English manuscript under human
+        direction. It adapted arguments, assembled proof dependencies, compared
+        the statements, ran local checks and wrote the proof guide.
+  notes: >-
+    Abhishek Methuku specified the principal results, the dependency structure
+    and the requirement to preserve the full shared lemma. The manuscript
+    authors are credited in the source entries.
+fidelity:
+  divergences: >-
+    The formalization counts unlabelled resolutions. It uses alternative constructions
+    for local exchanges, routing and the final correction. In particular it bypasses
+    the separate residue matching argument in Section 5. The default comparison states
+    Lemma I.2 as a hypothesis of Theorem 1. Its proof is checked separately in Paper I.
+    The combined proof uses exactly the same statement and definitions with no
+    translation.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Codex checked the Lean statements against the supplied manuscript and ran
+    local proof checks. Independent human review of the correspondence with
+    the manuscript has not been recorded.
+alignment:
+  namespace: "Designs.Resolvable"
+  statements:
+    - source: "Proposition 2"
+      lean: "Designs.Resolvable.propositionTwo"
+      module: "ResolvableSolution"
+      status: "proved"
+      note: "All completions are covered."
+    - source: "Theorem 1"
+      lean: "Designs.Resolvable.theoremOne"
+      module: "ResolvableSolution"
+      status: "proved"
+      note: "The comparison assumes only the statement of Lemma I.2. Proposition 2 is supplied internally."
+    - source: "Theorem 1"
+      lean: "Designs.Resolvable.resolvable"
+      module: "WithPaperI"
+      status: "proved"
+      note: "Supplies the proof of Lemma I.2."
+    - source: "Corollary 3"
+      lean: "Designs.Resolvable.corollaryThree"
+      module: "ResolvableSolution"
+      status: "proved"
+      note: "The comparison assumes exactly Theorem 1."
+    - source: "Corollary 3"
+      lean: "Designs.Resolvable.window_and_threshold"
+      module: "WithPaperI"
+      status: "proved"
+      note: "Applies the corollary to the unconditional theorem."
