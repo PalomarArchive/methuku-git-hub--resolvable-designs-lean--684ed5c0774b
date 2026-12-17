@@ -74,7 +74,7 @@ end Designs.Resolvable
 
 ### Proposition 2
 
-**Proposition 2 remains open.** The current reduction [`proposition_of_boards`](ResolvableDesigns/Boards.lean) uses [`PrepareBoards`](ResolvableDesigns/Boards.lean). We still need the sparse exchange construction on the point-colour array and the partial colouring for an arbitrary completion. The proof supplies the reserve and the last correction. It imposes explicit estimates on the intermediate lists and the number of colours still needed in each column.
+**Proposition 2 remains open.** The reduction [`Patch.proposition_of_arrays`](ResolvableDesigns/Arrays.lean) uses [`Patch.Arrays`](ResolvableDesigns/Arrays.lean). What remains is to construct the point-colour array and the sparse packing with the required exchange property, verify the estimates for that construction and obtain a partial matching for every completion. The choice of arrays must precede the choice of completion. [NearColouring](ResolvableDesigns/NearColouring.lean) gives the precise order and bounds. The reduction proves the reserve step and the completion of the partial colouring, including the final correction.
 
 The statement [`Batches.Construction`](ResolvableDesigns/Histories.lean) gives sufficient conditions. [`Batches.proposition_of_construction`](ResolvableDesigns/Histories.lean) deduces Proposition 2 from these conditions. The conditions are explicit hypotheses in this deduction. Only the shared Lemma I.2 is used from Paper I.
 
@@ -89,6 +89,10 @@ For the small coefficient in §13, [TwoStages](ResolvableDesigns/TwoStages.lean)
 ### Completing a resolution
 
 The proof of the count only needs to record colours outside the prepared packing. [Tickets](ResolvableDesigns/Tickets.lean) shows that after these colours have been chosen, any valid deterministic completion suffices. This permits a different final correction from §12 of the manuscript.
+
+[PatchTasks](ResolvableDesigns/PatchTasks.lean) treats uncovered cells and uncoloured blocks together. A cell is covered by a reserve block and an uncoloured block uses a colour available at all its points. A chosen block and colour determine the request they answered. [PatchDraw](ResolvableDesigns/PatchDraw.lean) uses this uniqueness to bound joint probabilities. [PatchOutput](ResolvableDesigns/PatchOutput.lean) bounds the loss of spare cells in each row and column.
+
+[Provision](ResolvableDesigns/Provision.lean) specifies bounds to check before a completion is known. At each point [HoleSizes](ResolvableDesigns/HoleSizes.lean) equates the number of uncoloured blocks through it with the number of uncovered cells in its row. [StableBounds](ResolvableDesigns/StableBounds.lean) shows that the lists remaining after the greedy choices still meet the hypotheses of the quota argument below. [PatchFinish](ResolvableDesigns/PatchFinish.lean) combines these steps.
 
 [QuotaScale](ResolvableDesigns/QuotaScale.lean) proves a list-colouring theorem for exact colour quotas under explicit bounds on list sizes, overlaps and conflicts. [QuotaReach](ResolvableDesigns/QuotaReach.lean) and [QuotaCut](ResolvableDesigns/QuotaCut.lean) start with a largest partial colouring. A colour is reachable if we can make room there by moving blocks among reachable colours. An uncoloured block would force a set of reachable colours with every move into that set blocked. [QuotaSides](ResolvableDesigns/QuotaSides.lean) bounds the number of list incidences across this cut. [QuotaPairs](ResolvableDesigns/QuotaPairs.lean) uses the pairwise list intersections to contradict that bound.
 

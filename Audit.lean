@@ -72,3 +72,11 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Remainder.complete
 #print axioms Designs.Resolvable.law_of_ready
 #print axioms Designs.Resolvable.proposition_of_boards
+#print axioms Designs.Resolvable.Greedy.requests
+#print axioms Designs.Resolvable.Patch.Supply.draw
+#print axioms Designs.Resolvable.Patch.Initial.quotas
+#print axioms Designs.Resolvable.Patch.Initial.fill
+#print axioms Designs.Resolvable.Patch.Robust.stable
+#print axioms Designs.Resolvable.Patch.Provision.supports
+#print axioms Designs.Resolvable.Patch.stage_of_near
+#print axioms Designs.Resolvable.Patch.proposition_of_arrays

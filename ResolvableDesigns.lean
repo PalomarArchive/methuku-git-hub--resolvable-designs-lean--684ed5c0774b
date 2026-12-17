@@ -7,3 +7,4 @@ public import ResolvableDesigns.Histories
 public import ResolvableDesigns.TwoStages
 public import ResolvableDesigns.ReserveLaw
 public import ResolvableDesigns.Boards
+public import ResolvableDesigns.Arrays
