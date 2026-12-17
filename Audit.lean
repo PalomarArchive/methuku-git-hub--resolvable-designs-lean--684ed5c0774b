@@ -202,3 +202,8 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Routing.group_split
 #print axioms Designs.Resolvable.Routing.regional
 #print axioms Designs.Resolvable.Routing.decompose
+#print axioms Designs.Resolvable.Rectangles.product_exists
+#print axioms Designs.Resolvable.Rectangles.group_frame
+#print axioms Designs.Resolvable.Rectangles.padded_frame
+#print axioms Designs.Resolvable.Rectangles.Padded.fold
+#print axioms Designs.Resolvable.Rectangles.rectangle_list
