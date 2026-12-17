@@ -23,3 +23,4 @@ public import ResolvableDesigns.GroupRectangles
 public import ResolvableDesigns.BlockProducts
 public import ResolvableDesigns.RectangleList
 public import ResolvableDesigns.SymbolicPlan
+public import ResolvableDesigns.InitialBalance

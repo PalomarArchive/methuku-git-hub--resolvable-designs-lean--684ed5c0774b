@@ -215,3 +215,11 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Select.Script.Good.install
 #print axioms Designs.Resolvable.Select.Ready.draw
 #print axioms Designs.Resolvable.Select.proposition_of_symbolic
+#print axioms Designs.Resolvable.Network.diagram
+#print axioms Designs.Resolvable.Network.Diagram.settings
+#print axioms Designs.Resolvable.Network.Diagram.connect
+#print axioms Designs.Resolvable.Network.Diagram.bill
+#print axioms Designs.Resolvable.Inputs.cell_supply
+#print axioms Designs.Resolvable.Inputs.rect_supply
+#print axioms Designs.Resolvable.Inputs.all_inputs
+#print axioms Designs.Resolvable.Inputs.Source.fixed
