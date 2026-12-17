@@ -26,10 +26,26 @@ prop = (root / 'ResolvableDesigns/Proposition.lean').read_text()
 expected += prop[prop.index("/-- Paper II, Proposition 2"):prop.index("theorem many_of_count")]
 main = (root / 'ResolvableDesigns/Schedule.lean').read_text()
 expected += main[main.index("/-- The resolution count"):main.index("theorem to_goal")]
+def part(name, start, stop):
+    src = (root / 'ResolvableDesigns' / (name + '.lean')).read_text()
+    i = src.index(start)
+    return src[i:src.index(stop,i)]
+
+expected += 'open Filter Topology Real\n\n'
+expected += part("Binomial", "/-- The probability of a particular", "def byRank")
+expected += part("Binomial", "/-- With the flag set", "variable {γ")
+expected += part("Window", "/-- Probability of fewer", "def RowApproximation")
+expected += part("Scales", "def logRows", "theorem rows_grow")
+expected += part("ThresholdScale", "def scale", "theorem log_count_ratio")
+expected += part("Threshold", "/-- On the complete host", "theorem pr_increasing")
+expected += part("CorollaryThree", "/-- The threshold assertion", "theorem sharp_of_window")
 expected += """theorem applyLemmaI2 : Prescribing → ScheduledResolutions := by
   sorry
 
 theorem theoremOne : Prescribing → PropositionTwo → ResolvableMain := by
+  sorry
+
+theorem corollaryThree : ResolvableMain → Window ∧ SharpThreshold := by
   sorry
 
 end

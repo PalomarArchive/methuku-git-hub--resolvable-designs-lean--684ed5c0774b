@@ -231,10 +231,81 @@ def ResolvableMain : Prop :=
           Except u F fun w =>
             Hits t h w ∧ ∀ a : Schedule h, Valid n k t a → Goal t γ a (Φ n F a) w
 
+open Filter Topology Real
+
+/-- The probability of a particular j-subset, and the probability of size j. -/
+def atom (p : ℝ) (M j : ℕ) := p ^ j * (1-p) ^ (M-j)
+def bin (p : ℝ) (M j : ℕ) := atom p M j * (M.choose j : ℝ)
+
+/-- Independent Bernoulli retention of each allowed block. -/
+def bernoulli (F : Family n k) (p : ℝ) (event : Family n k → Prop) : ℝ :=
+  ∑ D ∈ (allowed F).powerset, if event D then atom p (allowed F).card D.card else 0
+
+/-- With the flag set, require the quantitative resolution bound at strength
+at least two. With the flag clear, ask only for a resolution. -/
+def Contains (t v : ℕ) (γ : ℝ) (strong : Bool) (G : Family n k) : Prop :=
+  ∃ D ⊆ G, ResolvableDesign t v D ∧ (strong = true → 2 ≤ t → Many t v γ D)
+
+/-- Probability of fewer than v successes. -/
+def lowerTail (M v : ℕ) (p : ℝ) := ∑ j ∈ range v, bin p M j
+
+def psi (t v : ℕ) (F : Family n k) (p : ℝ) :=
+  ∑ e : Face n t, lowerTail (B n k t - degree F e.val) v p
+
+/-- The critical window with the factorial correction. -/
+def AtWindow (n k t v : ℕ) (p x : ℝ) : Prop :=
+  p * B n k t = Real.log (N n t) + ((v-1 : ℕ) : ℝ) * Real.log (Real.log (N n t)) -
+    Real.log ((v-1).factorial : ℝ) + x
+
+def Approximation (k t h : ℕ) (η : ℝ) (event : {n : ℕ} → ℕ → Family n k → Prop) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀, k ∣ n → ∀ F : Family n k,
+    (delta t F : ℝ) ≤ η * B n k t → ∀ v, 1 ≤ v → v ≤ h → Admissible n k t v →
+    ∀ p : ℝ, 0 ≤ p → p ≤ 1 →
+    |bernoulli F p (event v) - Real.exp (-psi t v F p)| < ε
+
+def CompleteLimit (k t h : ℕ) (γ : ℝ) (strong : Bool) : Prop :=
+  ∀ x ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀, k ∣ n → ∀ v, 1 ≤ v → v ≤ h →
+    Admissible n k t v → ∀ p : ℝ, 0 ≤ p → p ≤ 1 → AtWindow n k t v p x →
+    |bernoulli (∅ : Family n k) p (Contains t v γ strong) - Real.exp (-Real.exp (-x))| < ε
+
+/-- Both the plain resolvable event and the one with the lower bound on
+the number of resolutions, with one common host tolerance. -/
+def Window : Prop :=
+  ∀ k t h : ℕ, k > t → t ≥ 1 → h ≥ 1 →
+  ∀ γ : ℝ, 0 < γ → γ < 1 →
+  ∃ η : ℝ, 0 < η ∧ η ≤ 1/4 ∧ ∀ strong : Bool,
+    Approximation k t h η (fun v => Contains t v γ strong) ∧ CompleteLimit k t h γ strong
+
+def logRows (t n : ℕ) := log (N n t)
+
+def scale (k t n : ℕ) : ℝ := logRows t n / (B n k t : ℝ)
+def elementaryScale (k t n : ℕ) : ℝ :=
+  (t : ℝ) * ((d k t).factorial : ℝ) * log n / (n : ℝ)^(d k t)
+
+/-- On the complete host the probabilities are uniformly close to zero below
+the lower multiple of the scale, and to one above the upper multiple. -/
+def Crossing (k t h : ℕ) (ok : ℕ → ℕ → Prop)
+    (E : {n : ℕ} → ℕ → Family n k → Prop) : Prop :=
+  ∀ δ ε : ℝ, 0 < δ → 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀,
+    ∀ v, 1 ≤ v → v ≤ h → ok n v → ∀ p : ℝ, 0 ≤ p → p ≤ 1 →
+      (p ≤ (1-δ) * scale k t n → bernoulli (∅ : Family n k) p (E v) < ε) ∧
+      ((1+δ) * scale k t n ≤ p → 1-ε < bernoulli (∅ : Family n k) p (E v))
+
+/-- The threshold assertion of Paper II, Corollary 3. -/
+def SharpThreshold : Prop :=
+  ∀ k t h : ℕ, k > t → t ≥ 1 → h ≥ 1 →
+    Tendsto (fun n => scale k t n / elementaryScale k t n) atTop (𝓝 1) ∧
+    ∀ γ : ℝ, 0 < γ → γ < 1 → ∀ strong : Bool,
+      Crossing k t h (fun n v => k ∣ n ∧ Admissible n k t v)
+        (fun v => Contains t v γ strong)
+
 theorem applyLemmaI2 : Prescribing → ScheduledResolutions := by
   sorry
 
 theorem theoremOne : Prescribing → PropositionTwo → ResolvableMain := by
+  sorry
+
+theorem corollaryThree : ResolvableMain → Window ∧ SharpThreshold := by
   sorry
 
 end

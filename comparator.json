@@ -1,7 +1,7 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["Designs.Resolvable.applyLemmaI2", "Designs.Resolvable.theoremOne"],
+  "theorem_names": ["Designs.Resolvable.applyLemmaI2", "Designs.Resolvable.theoremOne", "Designs.Resolvable.corollaryThree"],
   "definition_names": [],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
   "enable_nanoda": true
