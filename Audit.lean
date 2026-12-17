@@ -49,3 +49,12 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Batches.Histories.spread
 #print axioms Designs.Resolvable.Batches.construction_prepares
 #print axioms Designs.Resolvable.Batches.proposition_of_construction
+#print axioms Designs.Resolvable.Greedy.one_choice
+#print axioms Designs.Resolvable.Greedy.run
+#print axioms Designs.Resolvable.Greedy.star_size
+#print axioms Designs.Resolvable.Greedy.saturated_loss
+#print axioms Designs.Resolvable.Greedy.Plan.choices
+#print axioms Designs.Resolvable.Greedy.State.advance
+#print axioms Designs.Resolvable.Greedy.Plan.draw
+#print axioms Designs.Resolvable.Greedy.scaled_plan
+#print axioms Designs.Resolvable.Greedy.reserve_law
