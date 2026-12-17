@@ -98,3 +98,9 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Colour.almost_colour
 #print axioms Designs.Resolvable.Colour.arrays_of_construction
 #print axioms Designs.Resolvable.Colour.proposition_of_construction
+#print axioms Designs.Resolvable.Exchange.many_active
+#print axioms Designs.Resolvable.Exchange.Tile.colour
+#print axioms Designs.Resolvable.Exchange.Batch.exchange
+#print axioms Designs.Resolvable.Exchange.placement
+#print axioms Designs.Resolvable.Exchange.Tiles.Core.resolve
+#print axioms Designs.Resolvable.Exchange.Tiles.Core.switches_small

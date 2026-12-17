@@ -96,6 +96,14 @@ For the small coefficient in §13, [TwoStages](ResolvableDesigns/TwoStages.lean)
 
 [PastSpread](ResolvableDesigns/PastSpread.lean) and [StageUnion](ResolvableDesigns/StageUnion.lean) combine successive bounds without an independence assumption. [OutputLaw](ResolvableDesigns/OutputLaw.lean) collects histories giving the same output and normalises after restricting to successful histories. [Histories](ResolvableDesigns/Histories.lean) applies these estimates to the reserve, central blocks and batches. The coefficient can be chosen arbitrarily small if the construction supplies these hypotheses.
 
+### Local exchanges
+
+[TileSwitch](ResolvableDesigns/TileSwitch.lean) gives a conditional construction for §6 using smaller tiles. Each tile has two parts of size $k-1$ and two single points. At an active tile, adjoining one root to each large part gives two blocks. The two orientations exchange the colours on the large parts while the omissions at the single points stay fixed. [ExchangeTile](ResolvableDesigns/ExchangeTile.lean) gives a path of five omission patterns joining the orientations. Consecutive patterns differ on one whole block. At an inactive tile that block can fill the changing omissions in either pattern.
+
+[PathSections](ResolvableDesigns/PathSections.lean) and [PathChoices](ResolvableDesigns/PathChoices.lean) prove that if at least $(24/5)^m$ of the words on $m$ tiles can be realised, at least $m/12$ positions can independently choose either endpoint, with a single fixed edge at every other position. [TileColour](ResolvableDesigns/TileColour.lean) and [ExchangeExact](ResolvableDesigns/ExchangeExact.lean) check the sets of cells exactly. [RootPlacement](ResolvableDesigns/RootPlacement.lean) assigns distinct active tiles to root pairs. If $m\ge 48$ and the number of pairs and the number of exclusions per pair are each at most $m/48$, the law on assignments has spread $48/m$.
+
+This argument requires the common family of blocks in [`Tiles.Core`](ResolvableDesigns/TileCore.lean), including the lower bound on realisable words. The sampling and spread of the block family itself still require proof. In this approach the two single points keep the omission counts divisible by $k$, so the local argument uses no separate residue matching.
+
 ### Colouring an arbitrary completion
 
 [AlmostColour](ResolvableDesigns/AlmostColour.lean) proves the conclusion of §11 under the balance and density bounds [`LargeBoard`](ResolvableDesigns/DenseBoard.lean). The permitted proportion of holes can be any fixed positive number at most one. The order cutoff is uniform over the choices of array and completion.
