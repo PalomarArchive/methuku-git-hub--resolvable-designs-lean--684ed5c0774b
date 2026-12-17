@@ -1,0 +1,31 @@
+"""Audit the shared declarations against the exact pinned Paper I checkout."""
+from pathlib import Path
+import json
+import subprocess
+import sys
+root = Path(__file__).resolve().parents[1]
+dep = root / '.lake/packages/OrdinaryDesigns'
+m = json.loads((root / 'lake-manifest.json').read_text())
+pin = next(p['rev'] for p in m['packages'] if p['name'] == 'OrdinaryDesigns')
+name = 'OrdinaryDesigns/Shared.lean'
+shared = subprocess.check_output(['git','-C',str(dep),'show',pin+':'+name],text=True)
+if (dep / name).read_text() != shared:
+    raise SystemExit('Modified shared dependency')
+s = (root / 'ResolvableDesigns/Resolutions.lean').read_text()
+expected = shared.replace("module\n","module\n\npublic import Mathlib.Analysis.SpecialFunctions.Pow.Real\n",1)
+expected += '\n' + s[s.index('namespace Designs.Resolvable'):s.index('theorem forcing_success')]
+r = (root / 'ResolvableDesigns/Rounding.lean').read_text()
+expected += r[r.index('/-- The law is allowed'):r.index('theorem packing_hyp_of_laws')]
+a = (root / 'ResolvableDesigns/Application.lean').read_text()
+expected += a[a.index('/-- Paper II (1.4)'):a.index('theorem scheduled_of_prescribing')]
+expected += """theorem applyLemmaI2 : Prescribing → ScheduledResolutions := by
+  sorry
+
+end
+end Designs.Resolvable
+"""
+path = root / "Challenge.lean"
+if sys.argv[1:] == ["--write"]:
+    path.write_text(expected)
+if path.read_text() != expected:
+    raise SystemExit('Challenge differs from the definitions. Inspect before regenerating.')
