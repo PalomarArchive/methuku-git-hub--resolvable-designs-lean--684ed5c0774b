@@ -12,3 +12,7 @@ public import ResolvableDesigns.BeforeCompletion
 public import ResolvableDesigns.TileSwitch
 public import ResolvableDesigns.OmissionLemma
 public import ResolvableDesigns.IndependentExchanges
+
+public import ResolvableDesigns.ExchangeEntry
+public import ResolvableDesigns.DegreeTail
+public import ResolvableDesigns.BatchColours
