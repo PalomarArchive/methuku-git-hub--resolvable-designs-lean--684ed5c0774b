@@ -84,7 +84,9 @@ end Designs.Resolvable
 
 ### Proposition 2
 
-**Proposition 2 remains open.** [FromExtension](ResolvableDesigns/FromExtension.lean) proves `ArrayPlan.proposition_of_extension : ArrayPlan.Extension → PropositionTwo`. The remaining step in §§8–10 is to construct a packing that works for **every** rearrangement of the spare cells preserving the row and column counts. [FlexibleExtension](ResolvableDesigns/FlexibleExtension.lean) gives the exact hypothesis, including avoidance, degree and spread. To use the [batch sampling theorem](#sampling-all-batches-of-exchanges), we need a fixed list of changes, central blocks and a schedule of requests meeting the bounds.
+**Proposition 2 remains open.** [DeterministicPlan](ResolvableDesigns/DeterministicPlan.lean) proves `Centres.proposition_of_deterministic : Centres.Deterministic → PropositionTwo`. What remains is a finite construction in §§8–10. Given the spare cells and a designated subset, specify the roots and possible colours of the central blocks. For every allowed placement of their other points, specify a sparse collection of exchanges. The same blocks and requests must work for **every** rearrangement of the designated cells preserving their row and column counts. [CentralChoices](ResolvableDesigns/CentralChoices.lean) specifies the required covering property. The proof still needs the list of changes, the gadgets implementing those changes and their placement with the stated bounds.
+
+The sampling steps are proved. [SampleCentres](ResolvableDesigns/SampleCentres.lean) handles the central blocks, and [RequestLaw](ResolvableDesigns/RequestLaw.lean) handles the grouping and implementation of individual requests. [FromRequests](ResolvableDesigns/FromRequests.lean) combines the two random families, and [FromExtension](ResolvableDesigns/FromExtension.lean) shows that this flexible extension suffices for Proposition 2.
 
 The reduction goes through [the spare cells](#spare-cells) and [BeforeCompletion](ResolvableDesigns/BeforeCompletion.lean). The conditions in `Colour.Built` concern data fixed before the completion. Once these conditions hold the partial matching and final correction work for every design containing the packing. [Histories](ResolvableDesigns/Histories.lean) gives an alternative sufficient condition in terms of sampling histories. Only Lemma I.2 is needed from Paper I.
 
@@ -127,6 +129,18 @@ The proof uses independent uniform partitions. [TrimColumns](ResolvableDesigns/T
 [CleanGround](ResolvableDesigns/CleanGround.lean) samples sets of $2k$ points and controls exclusions at every pair. [CoreLaw](ResolvableDesigns/CoreLaw.lean) uses prescribed omissions to supply the common family and the required number of words in [TileSwitch](ResolvableDesigns/TileSwitch.lean). [SwitchLinear](ResolvableDesigns/SwitchLinear.lean) checks linearity. The two single points keep the omission counts divisible by $k$, so this proof bypasses the separate residue matching in §5.
 
 For the probability bound, [GroupRealisation](ResolvableDesigns/GroupRealisation.lean) groups the extra blocks in a test by their root pair or by their individual closing block. [RealisedBound](ResolvableDesigns/RealisedBound.lean) charges the distinct sets of $2k$ points that must contain the groups. [ForcedLocation](ResolvableDesigns/ForcedLocation.lean) shows that even a single tested block through a root determines the tile assigned to that pair. [JointCost](ResolvableDesigns/JointCost.lean) and [CombineSwitch](ResolvableDesigns/CombineSwitch.lean) combine these bounds with the spread of the common family, allowing its law to depend on the sampled tiles.
+
+### Sampling central blocks
+
+[CentralPattern](ResolvableDesigns/CentralPattern.lean) fixes one root for each central block, including those for which the manuscript samples every point. The pattern bounds the number of blocks with any given root, the number involving any given colour and the number of reserved cells in each column. [CentralLoss](ResolvableDesigns/CentralLoss.lean) and [CentralRoom](ResolvableDesigns/CentralRoom.lean) count the legal choices through a root after previous placements. [CentralState](ResolvableDesigns/CentralState.lean) leaves room for all later roots. [CentralDraw](ResolvableDesigns/CentralDraw.lean) bounds the probability of including a prescribed family of blocks. For each tested block only its own $k$ points can be roots.
+
+### Grouping the exchange requests
+
+[RequestLaw](ResolvableDesigns/RequestLaw.lean) chooses a positive density tolerance before the bound on the number of colour partners and the bound on repeated uses of a point-colour pair. Subject to these bounds, the same packing implements every compatible choice of the requested exchanges.
+
+* [RequestSplit](ResolvableDesigns/RequestSplit.lean) groups the requests separately for each ordered colour pair. With multiplicity at most $d$, at most $2d$ groups are excluded by the two roots of the next request. [RequestCapacity](ResolvableDesigns/RequestCapacity.lean) counts full groups separately.
+* [HelperColours](ResolvableDesigns/HelperColours.lean) takes helper colours from a cyclic interval starting at the first requested colour. [PrimaryLoad](ResolvableDesigns/PrimaryLoad.lean) and [RequestSchedule](ResolvableDesigns/RequestSchedule.lean) bound the resulting loads. Each colour draws on the primary loads of at most $q+1$ colours.
+* [ExchangeReplies](ResolvableDesigns/ExchangeReplies.lean) shows that grouping the requests preserves all compatible choices and the precise set of cells they cover.
 
 ### Sampling all batches of exchanges
 

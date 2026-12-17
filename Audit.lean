@@ -174,3 +174,17 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.ArrayPlan.Lists.large
 #print axioms Designs.Resolvable.ArrayPlan.Extension.construct
 #print axioms Designs.Resolvable.ArrayPlan.proposition_of_extension
+#print axioms Designs.Resolvable.Requests.split_requests
+#print axioms Designs.Resolvable.Requests.helpers
+#print axioms Designs.Resolvable.Requests.Split.encode
+#print axioms Designs.Resolvable.Requests.Encode.play
+#print axioms Designs.Resolvable.Requests.Sparse.schedule
+#print axioms Designs.Resolvable.Requests.request_law
+#print axioms Designs.Resolvable.Requests.Covers.join
+#print axioms Designs.Resolvable.Requests.CentralConstruction.extension
+#print axioms Designs.Resolvable.Requests.proposition_of_central
+#print axioms Designs.Resolvable.Centres.Setup.draw
+#print axioms Designs.Resolvable.Centres.centre_law
+#print axioms Designs.Resolvable.Centres.Plans.central
+#print axioms Designs.Resolvable.Centres.Deterministic.central
+#print axioms Designs.Resolvable.Centres.proposition_of_deterministic

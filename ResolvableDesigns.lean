@@ -17,3 +17,5 @@ public import ResolvableDesigns.ExchangeEntry
 public import ResolvableDesigns.DegreeTail
 public import ResolvableDesigns.BatchColours
 public import ResolvableDesigns.FromExtension
+public import ResolvableDesigns.FromRequests
+public import ResolvableDesigns.DeterministicPlan
