@@ -1,6 +1,7 @@
 module
 
 import Solution
+import ResolvableDesigns
 
 #check Designs.Resolvable.applyLemmaI2
 #print axioms Designs.Resolvable.applyLemmaI2
@@ -21,3 +22,30 @@ import Solution
 #print axioms Designs.Resolvable.sharp_of_window
 #print axioms Designs.Resolvable.corollaryThree
 #check Designs.Resolvable.corollaryThree
+#print axioms Designs.Resolvable.flags
+#print axioms Designs.Resolvable.card_design
+#print axioms Designs.Resolvable.point_design
+#print axioms Designs.Resolvable.count_cells
+#print axioms Designs.Resolvable.small_packing
+#print axioms Designs.Resolvable.classes_large
+#print axioms Designs.Resolvable.forget_cost
+#print axioms Designs.Resolvable.named_count
+#print axioms Designs.Resolvable.remove_names
+#print axioms Designs.Resolvable.count_completions
+#print axioms Designs.Resolvable.ColourTests.law
+#print axioms Designs.Resolvable.proposition_of_preparation
+#print axioms Designs.Resolvable.Batches.prefix_weights
+#print axioms Designs.Resolvable.Batches.batch_spread
+#print axioms Designs.Resolvable.Batches.visit_cost
+#print axioms Designs.Resolvable.Batches.Visits.bound
+#print axioms Designs.Resolvable.Batches.spread
+#print axioms Designs.Resolvable.Batches.BatchStep.fixed
+#print axioms Designs.Resolvable.Batches.step_of_two_stages
+#print axioms Designs.Resolvable.Batches.retained_spread
+#print axioms Designs.Resolvable.Batches.union_spread
+#print axioms Designs.Resolvable.Batches.conditioned
+#print axioms Designs.Resolvable.Batches.output_law
+#print axioms Designs.Resolvable.Batches.Next.joint
+#print axioms Designs.Resolvable.Batches.Histories.spread
+#print axioms Designs.Resolvable.Batches.construction_prepares
+#print axioms Designs.Resolvable.Batches.proposition_of_construction

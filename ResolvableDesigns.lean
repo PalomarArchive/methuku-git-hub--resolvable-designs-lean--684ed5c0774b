@@ -2,3 +2,6 @@ module
 
 public import ResolvableDesigns.TheoremOne
 public import ResolvableDesigns.CorollaryThree
+public import ResolvableDesigns.ColourTest
+public import ResolvableDesigns.Histories
+public import ResolvableDesigns.TwoStages

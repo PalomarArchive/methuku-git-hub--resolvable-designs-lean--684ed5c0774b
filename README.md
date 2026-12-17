@@ -72,7 +72,15 @@ end Designs.Resolvable
 * [Units.lean](ResolvableDesigns/Units.lean) and [Grouping.lean](ResolvableDesigns/Grouping.lean) handle strength one. Use the first required increments of a length-$h$ unit schedule. The rule recovers each earlier stopping rank by examining its current prefix and combines the corresponding matchings. This branch uses only Lemma I.2.
 * [Schedule.lean](ResolvableDesigns/Schedule.lean) and [TheoremOne.lean](ResolvableDesigns/TheoremOne.lean) handle both strength ranges, take the union bound over schedules, recover the single-index hitting times and minimize the number of exceptional orderings.
 
-The construction in §§3–13 needed to prove Proposition 2 is outstanding. No mathematical result about ordinary designs beyond the shared Lemma I.2 is invoked.
+### Proposition 2
+
+**The remaining problem is to construct the histories and finish the colouring.** The statement [`Batches.Construction`](ResolvableDesigns/Histories.lean) gives sufficient conditions. [`Batches.proposition_of_construction`](ResolvableDesigns/Histories.lean) deduces Proposition 2 from these conditions. The conditions are explicit hypotheses in this deduction. Only the shared Lemma I.2 is used from Paper I.
+
+For the resolution count in §3.1, [DesignSize](ResolvableDesigns/DesignSize.lean) counts flags and [SmallPacking](ResolvableDesigns/SmallPacking.lean) bounds the proportion of blocks in the packing. [ColourTest](ResolvableDesigns/ColourTest.lean) tests all blocks outside the packing at once. [Named](ResolvableDesigns/Named.lean) bounds the number of labellings of an unlabelled resolution by $r^r$. This suffices in place of $r!$ since $nr=kM$. [ResolutionBound](ResolvableDesigns/ResolutionBound.lean) and [Preparation](ResolvableDesigns/Preparation.lean) show that the losses from labelling, the packing and the constant in the probability estimate together cost at most $\gamma M$ in the exponent for all sufficiently large $n$.
+
+For the small coefficient in §13, [TwoStages](ResolvableDesigns/TwoStages.lean) separates the point sample from the block sample within each batch. [BatchOrder](ResolvableDesigns/BatchOrder.lean) estimates the probability of a fixed assignment of tests to batches by eliminating the last batch first. [PrefixWeights](ResolvableDesigns/PrefixWeights.lean) sums the possible assignments in test order. A single history consistent with a prefix bounds the cost of all next choices. [RootVisits](ResolvableDesigns/RootVisits.lean) and [BatchPoints](ResolvableDesigns/BatchPoints.lean) separate the cost of a block with one prescribed point from that of a block with none. These deductions require the stated conditional sampling and visit estimates.
+
+[PastSpread](ResolvableDesigns/PastSpread.lean) and [StageUnion](ResolvableDesigns/StageUnion.lean) combine successive bounds without an independence assumption. [OutputLaw](ResolvableDesigns/OutputLaw.lean) collects histories giving the same output and normalises after restricting to successful histories. [Histories](ResolvableDesigns/Histories.lean) applies these estimates to the reserve, central blocks and batches. The coefficient can be chosen arbitrarily small if the construction supplies these hypotheses.
 
 ### Corollary 3
 
