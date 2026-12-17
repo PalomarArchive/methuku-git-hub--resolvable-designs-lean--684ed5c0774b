@@ -31,7 +31,7 @@ sources:
     location: "Lemma 2 on page 5, called Lemma I.2 on page 4 of the second paper."
     note: "The only result used from the companion paper is the prescribed-packing lemma."
 related_formalizations:
-  - id: "https://github.com/methuku-git-hub/ordinary-designs-lean/tree/e4a4edc70aa6726e2ad593f347c168ab0da0a26c"
+  - id: "https://github.com/methuku-git-hub/ordinary-designs-lean/tree/5cfa8c31c6c37b527ba1541de214ee1827c43cb7"
     relationship: "builds-on"
     note: >-
       The default proof imports OrdinaryDesigns.Shared. WithPaperI uses

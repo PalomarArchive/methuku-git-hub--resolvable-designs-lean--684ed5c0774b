@@ -10,7 +10,7 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[require]]
 name = "OrdinaryDesigns"
 git = "https://github.com/methuku-git-hub/ordinary-designs-lean.git"
-rev = "e4a4edc70aa6726e2ad593f347c168ab0da0a26c"
+rev = "5cfa8c31c6c37b527ba1541de214ee1827c43cb7"
 
 [[lean_lib]]
 name = "ResolvableDesigns"
