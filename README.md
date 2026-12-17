@@ -102,7 +102,13 @@ For the small coefficient in §13, [TwoStages](ResolvableDesigns/TwoStages.lean)
 
 [CodeMass](ResolvableDesigns/CodeMass.lean) exposes the images of a permutation in a fixed order. At each row the code assigns mass in proportion to its marginal on the symbols still available. The total mass over all permutations is at most one. [OfferMean](ResolvableDesigns/OfferMean.lean) averages the available mass over the order by interchanging two rows. [OfferLog](ResolvableDesigns/OfferLog.lean) and [CrossEntropy](ResolvableDesigns/CrossEntropy.lean) deduce the logarithmic inequality on the support of the law. [RankDefect](ResolvableDesigns/RankDefect.lean) bounds the error in the tangent approximation using a harmonic sum and an elementary lower bound on relative entropy. [RowDefect](ResolvableDesigns/RowDefect.lean) sums the estimate, cancelling the linear term in each row.
 
-The permutation estimate is one input to the counting argument for prescribed omissions. The construction of the family with these omissions remains open.
+### Counting colourings with prescribed omissions
+
+[MaskCount](ResolvableDesigns/MaskCount.lean) proves the estimate for the product $H_Z S_{w,Z}$ in §4 with an explicit error, including the case of zero colourings. The number of colours $q$ is chosen in terms of $k$ alone. For a prescribed set of cells at each point, $H_Z$ counts the simple families with the corresponding point degrees. The second factor sums the squares of the numbers of exact colourings over these families.
+
+[FamilyBound](ResolvableDesigns/FamilyBound.lean) labels the incidences at each point. [PartitionBound](ResolvableDesigns/PartitionBound.lean) counts partitions by ordering both the parts and their elements. [DoubleColour](ResolvableDesigns/DoubleColour.lean) and [PairEncoding](ResolvableDesigns/PairEncoding.lean) recover a pair of colourings from the local permutations and one partition per colour pair. [EmpiricalBound](ResolvableDesigns/EmpiricalBound.lean) controls the number of permutations with a given empirical law. [Perturbation](ResolvableDesigns/Perturbation.lean) proves the quadratic error bound even at zero. [MaskScale](ResolvableDesigns/MaskScale.lean) applies the permutation estimate to this law at the points where every colour is in use. [DoubleCost](ResolvableDesigns/DoubleCost.lean) combines the counts and cancels the factorials from labelling the incidences.
+
+The random sampling of the family and the restriction to outcomes with many realisable omissions remain to be supplied.
 
 ### Local exchanges
 

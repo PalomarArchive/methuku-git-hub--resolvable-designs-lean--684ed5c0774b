@@ -111,3 +111,13 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Entropy.cross_entropy
 #print axioms Designs.Resolvable.Entropy.Large.cost
 #print axioms Designs.Resolvable.Entropy.soft
+#print axioms Designs.Resolvable.Entropy.perturb
+#print axioms Designs.Resolvable.Entropy.empirical_bound
+#print axioms Designs.Resolvable.Entropy.Parameters.pair_bound
+#print axioms Designs.Resolvable.Omissions.map_count
+#print axioms Designs.Resolvable.Omissions.partition_bound
+#print axioms Designs.Resolvable.Omissions.family_count
+#print axioms Designs.Resolvable.Omissions.count_pairs
+#print axioms Designs.Resolvable.Omissions.Sparse.cost
+#print axioms Designs.Resolvable.Omissions.Sparse.maskcount
+#print axioms Designs.Resolvable.Omissions.maskcount
