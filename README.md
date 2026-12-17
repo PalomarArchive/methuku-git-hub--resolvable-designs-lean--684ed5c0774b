@@ -2,9 +2,9 @@
 
 *Dong Yeap Kang, Hyunwoo Lee and Abhishek Methuku*
 
-**Paper II · Lean 4 formalization in progress**
+**Paper II · Lean 4 formalization**
 
-The Lean proof of Theorem 1 uses Lemma 2 of Paper I and Proposition 2 of Paper II. Lemma 2 is proved at the pinned revision. **Proposition 2 remains open for $t\ge 2$.** [Proof dependencies](#proof-dependencies) · [Lean statements](#exact-lean-statement) · [Progress on Proposition 2](#proposition-2)
+Proposition 2, Theorem 1 and Corollary 3 are proved in Lean with Mathlib. The only mathematical input from Paper I is its proved Lemma 2. [Proof dependencies](#proof-dependencies) · [Lean statements](#exact-lean-statement) · [Guide to Proposition 2](#proposition-2)
 
 ## Abstract
 
@@ -16,12 +16,14 @@ The key step for $t\ge 2$ is to construct sparse packings such that every comple
 
 ## Proof dependencies
 
-| Result | Lean declaration | Input |
+[Solution.lean](Solution.lean) states the dependence on Lemma I.2 explicitly. [WithPaperI.lean](WithPaperI.lean) supplies its proof directly and gives the unconditional conclusions.
+
+| Result | Lean declaration | Mathematical input |
 |---|---|---|
-| Lemma I.2 | [`Designs.Prescribing`](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/d3d738394250bceb411b56f2956e947066128d3f/OrdinaryDesigns/Shared.lean) | The sole mathematical input from Paper I |
-| Proposition 2 | [`PropositionTwo`](ResolvableDesigns/Proposition.lean) | Open construction of the forcing law |
-| Theorem 1 | [`main_of_prescribing_and_forcing`](ResolvableDesigns/TheoremOne.lean) | Lemma I.2 and Proposition 2 |
-| Corollary 3 | [`corollary_of_main`](ResolvableDesigns/CorollaryThree.lean) | Theorem 1 alone |
+| Lemma I.2 | [`Designs.lemmaTwo`](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/d3d738394250bceb411b56f2956e947066128d3f/OrdinaryDesigns/LemmaTwo.lean) | Proved in Paper I |
+| Proposition 2 | [`propositionTwo`](ResolvableDesigns/ThinGrid.lean) | None |
+| Theorem 1 | [`theoremOne`](Solution.lean) | Lemma I.2 and the proof of Proposition 2 above |
+| Corollary 3 | [`corollaryThree`](Solution.lean) | Theorem 1 alone |
 
 ## The mathematical statement
 
@@ -37,13 +39,13 @@ For $k>t\ge 2$ and $0<\gamma<1$, the goal for an increment $v$ is a design havin
 
 ## Exact Lean statement
 
-[Solution.lean](Solution.lean) proves
+[Solution.lean](Solution.lean) proves the following three statements in `Designs.Resolvable`.
 
 ```lean
-theorem theoremOne : Prescribing → PropositionTwo → ResolvableMain :=
-  main_of_prescribing_and_forcing
+theorem propositionTwo : PropositionTwo := Layout.propositionTwo
 
-theorem applyLemmaI2 : Prescribing → ScheduledResolutions := scheduled_of_prescribing
+theorem theoremOne : Prescribing → ResolvableMain :=
+  fun lemmaI2 => main_of_prescribing_and_forcing lemmaI2 propositionTwo
 
 theorem corollaryThree : ResolvableMain → Window ∧ SharpThreshold :=
   corollary_of_main
@@ -55,24 +57,20 @@ The intermediate statement [`ScheduledResolutions`](ResolvableDesigns/Applicatio
 
 ### Using the proof from Paper I
 
-The default build imports only the shared definitions from Paper I. To compose the results with the [unconditional proof](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/d3d738394250bceb411b56f2956e947066128d3f/OrdinaryDesigns/LemmaTwo.lean), build `lake build OrdinaryDesigns.LemmaTwo Solution` and run `lake env lean` on a file containing the following code. The extra build compiles the proof of Lemma I.2 once and leaves the separate comparison of Paper II small.
+The default build imports [the shared definitions and statement](https://github.com/methuku-git-hub/ordinary-designs-lean/blob/d3d738394250bceb411b56f2956e947066128d3f/OrdinaryDesigns/Shared.lean) so that Paper II can be checked separately. The additional target [WithPaperI](WithPaperI.lean) imports the proof of Lemma I.2. It uses the same `Designs.Prescribing` with no translation.
 
 ```lean
-import OrdinaryDesigns.LemmaTwo
-import Solution
+theorem resolvable : ResolvableMain := theoremOne Designs.lemmaTwo
 
-namespace Designs.Resolvable
+theorem window_and_threshold : Window ∧ SharpThreshold := corollaryThree resolvable
+```
 
-theorem main_of_forcing : PropositionTwo → ResolvableMain :=
-  theoremOne Designs.lemmaTwo
+To build both proofs together and see the dependencies of these declarations, run
 
-theorem corollary_of_forcing (h : PropositionTwo) : Window ∧ SharpThreshold :=
-  corollaryThree (main_of_forcing h)
-
-#print axioms main_of_forcing
-#print axioms corollary_of_forcing
-
-end Designs.Resolvable
+```sh
+lake build WithPaperI
+lake env lean AuditBoth.lean
+lake env leanchecker -v WithPaperI
 ```
 
 ### Proof entry point
@@ -86,7 +84,9 @@ end Designs.Resolvable
 
 ### Proposition 2
 
-**Proposition 2 remains open.** [SymbolicPlan](ResolvableDesigns/SymbolicPlan.lean) proves `Select.proposition_of_symbolic : Select.Symbolic → PropositionTwo`. The [rectangle list](#rectangle-decompositions) and the [local choices](#choices-on-paths) are proved. The [path routing](#routing-the-choices) is proved for inputs of fixed weight. The remaining construction must combine the choices across all indices and assign their points and colours with sufficiently small loads. The same central blocks and requests must work for **every** rearrangement of the designated cells preserving their row and column counts.
+[ThinGrid](ResolvableDesigns/ThinGrid.lean) proves Proposition 2 for all $k>t\ge 2$. The construction fixes a sparse packing before its completion is known. For every completion the same blocks allow the exchanges needed to finish a resolution. Counting the possible colourings of blocks outside the packing gives the lower bound on the number of resolutions.
+
+[SymbolicPlan](ResolvableDesigns/SymbolicPlan.lean) reduces this construction to a family of choices that works for every rearrangement of the designated cells preserving the row and column counts. The [rectangle list](#rectangle-decompositions) represents these rearrangements. The [local choices](#choices-on-paths), [routing](#routing-the-choices) and [assignment of points and colours](#placing-the-paths) realise all of them using one set of central blocks and exchange requests.
 
 The sampling steps are proved. [SampleCentres](ResolvableDesigns/SampleCentres.lean) handles the central blocks, and [RequestLaw](ResolvableDesigns/RequestLaw.lean) handles the grouping and implementation of individual requests. [FromRequests](ResolvableDesigns/FromRequests.lean) combines the two random families, and [FromExtension](ResolvableDesigns/FromExtension.lean) shows that this flexible extension suffices for Proposition 2.
 
@@ -158,6 +158,14 @@ Section 8 asks for a list fixed before choosing the target matrix. Each rectangl
 [ChoiceDiagram](ResolvableDesigns/ChoiceDiagram.lean) replaces the permutation network of §9 by a bounded-degree graph. Put two places on every edge, initially one assigned to each endpoint. Moving one place along an edge realises a signed unit of flow. [BinaryRoutes](ResolvableDesigns/BinaryRoutes.lean) and [FixedAllocation](ResolvableDesigns/FixedAllocation.lean) use the expansion estimate from §8 to keep the total allocation at each vertex fixed. [Connections](ResolvableDesigns/Connections.lean) turns the allocation into a matching. [DiagramChoice](ResolvableDesigns/DiagramChoice.lean) proves that exactly one arm is selected on the left and exactly one omitted on the right.
 
 [Synchronized](ResolvableDesigns/Synchronized.lean) implements both ends of every internal path. [DiagramPaths](ResolvableDesigns/DiagramPaths.lean) bounds the number of private colours by $263427$ times the number of input paths. [ConnectionCosts](ResolvableDesigns/ConnectionCosts.lean) bounds the load in each colour. [FreshRows](ResolvableDesigns/FreshRows.lean) records the remaining point choices by listing their required colours.
+
+### Placing the paths
+
+[CellSymbols](ResolvableDesigns/CellSymbols.lean) and [SymbolCount](ResolvableDesigns/SymbolCount.lean) index the paths at all the cells together. [AllCells](ResolvableDesigns/AllCells.lean) proves the exact identity for the cells covered, for each choice of target. [WholeDemand](ResolvableDesigns/WholeDemand.lean) bounds the total use of a colour by adding the contributions from the input paths and the routing graphs.
+
+[PartnerClasses](ResolvableDesigns/PartnerClasses.lean) bounds the number of possible partners of a colour independently of $n$. [LocalWidths](ResolvableDesigns/LocalWidths.lean) uses the incidence bounds of the rectangle list to control the demand in each number class. [AssignColours](ResolvableDesigns/AssignColours.lean) chooses private colours within the appropriate classes, and [AssignPoints](ResolvableDesigns/AssignPoints.lean) assigns auxiliary points while keeping the required cells free. [PlaceAllPaths](ResolvableDesigns/PlaceAllPaths.lean) checks the load bounds on every row and column.
+
+[FiniteConstruction](ResolvableDesigns/FiniteConstruction.lean) combines the choices for all targets. [CubeGrid](ResolvableDesigns/CubeGrid.lean) takes $g=2^j$ groups and density $p=1/j^4$. The rectangle bound grows cubically in $j$ after dividing by $\lfloor 3pg\rfloor$. Hence its cost divided by $g$ tends to zero. [ThinGrid](ResolvableDesigns/ThinGrid.lean) fixes $j$ before taking $n$ sufficiently large.
 
 ### Sampling central blocks
 
@@ -231,10 +239,10 @@ lake comparator
 
 [Challenge.lean](Challenge.lean) is an independent statement snapshot containing three intentional comparison holes. The script checks the snapshot against the pinned Git source. The snapshot spells out the natural-number lattice instance in `delta` because the real-power import would otherwise select a different term. The comparison checks that the resulting definitions agree, including (2.1) and (2.2). No proof imports the challenge. The [Palomar submission guide](https://palomar-registry.org/how-to-submit) explains the separate import rules for the challenge and the solution.
 
-The comparison targets are the three displayed implications. The local comparator uses the Lean kernel and NanoDa with the sandbox disabled. This is work in progress. There has been no Palomar submission. The final comparison should cover the unconditional target after the proof dependencies are discharged.
+The targets are Proposition 2, Theorem 1 assuming Lemma I.2, and Corollary 3 assuming Theorem 1. The separate build of [WithPaperI](#using-the-proof-from-paper-i) checks the unconditional results without adding Paper I’s proof to the default comparison. The local comparator uses the Lean kernel and NanoDa with the sandbox disabled. This does not establish a hosted verification time.
 
 ## Review and registration
 
-The Lean development was written with OpenAI Codex from the supplied English manuscript. The comparisons concern the conditional statements above. Mathematical review against the manuscript remains a separate task.
+The Lean development was written with OpenAI Codex from the supplied English manuscript. The proof uses alternative arguments for local exchanges, routing and the final correction, as described above. Mathematical review against the manuscript remains a separate task. There has been no Palomar submission.
 
 The current private repository has no release licence or final submission metadata.

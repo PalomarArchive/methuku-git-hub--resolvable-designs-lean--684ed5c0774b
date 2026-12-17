@@ -223,3 +223,14 @@ import ResolvableDesigns
 #print axioms Designs.Resolvable.Inputs.rect_supply
 #print axioms Designs.Resolvable.Inputs.all_inputs
 #print axioms Designs.Resolvable.Inputs.Source.fixed
+#check Designs.Resolvable.propositionTwo
+#print axioms Designs.Resolvable.Layout.Scheme.all_cells
+#print axioms Designs.Resolvable.Layout.Scheme.all_choices
+#print axioms Designs.Resolvable.Layout.partner_bound
+#print axioms Designs.Resolvable.Layout.colour_assignment
+#print axioms Designs.Resolvable.Layout.assign
+#print axioms Designs.Resolvable.Layout.position
+#print axioms Designs.Resolvable.Layout.finite_plan
+#print axioms Designs.Resolvable.Layout.choose_grid
+#print axioms Designs.Resolvable.Layout.symbolic
+#print axioms Designs.Resolvable.propositionTwo

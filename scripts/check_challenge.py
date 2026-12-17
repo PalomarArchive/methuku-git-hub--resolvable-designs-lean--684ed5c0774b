@@ -17,11 +17,9 @@ expected = shared.replace("module\n","module\n\npublic import Mathlib.Analysis.S
 expected = expected.replace("(univ : Family n j).sup fun U => degree G U.val", """@Finset.sup ℕ (Face n j)
     (@Lattice.toSemilatticeSup ℕ (@DistribLattice.toLattice ℕ instDistribLatticeNat))
     Nat.instOrderBot univ (fun U => degree G U.val)""")
-expected += '\n' + s[s.index('namespace Designs.Resolvable'):s.index('theorem forcing_success')]
-r = (root / 'ResolvableDesigns/Rounding.lean').read_text()
-expected += r[r.index('/-- The law is allowed'):r.index('theorem packing_hyp_of_laws')]
+expected += '\n' + s[s.index('namespace Designs.Resolvable'):s.index('/-- Paper II, Section 2.2. Membership')]
 a = (root / 'ResolvableDesigns/Application.lean').read_text()
-expected += a[a.index('/-- Paper II (1.4)'):a.index('theorem scheduled_of_prescribing')]
+expected += a[a.index('/-- Paper II (1.4)'):a.index('/-- At strength ≥ 2, supply')]
 prop = (root / 'ResolvableDesigns/Proposition.lean').read_text()
 expected += prop[prop.index("/-- Paper II, Proposition 2"):prop.index("theorem many_of_count")]
 main = (root / 'ResolvableDesigns/Schedule.lean').read_text()
@@ -39,10 +37,10 @@ expected += part("Scales", "def logRows", "theorem rows_grow")
 expected += part("ThresholdScale", "def scale", "theorem log_count_ratio")
 expected += part("Threshold", "/-- On the complete host", "theorem pr_increasing")
 expected += part("CorollaryThree", "/-- The threshold assertion", "theorem sharp_of_window")
-expected += """theorem applyLemmaI2 : Prescribing → ScheduledResolutions := by
+expected += """theorem propositionTwo : PropositionTwo := by
   sorry
 
-theorem theoremOne : Prescribing → PropositionTwo → ResolvableMain := by
+theorem theoremOne : Prescribing → ResolvableMain := by
   sorry
 
 theorem corollaryThree : ResolvableMain → Window ∧ SharpThreshold := by

@@ -156,20 +156,6 @@ def resolutionCount (D : Family n k) : ℕ :=
 def ResolvableDesign (t v : ℕ) (D : Family n k) : Prop :=
   IsDesign t v D ∧ ∃ R, Resolution D R
 
-/-- Paper II, Section 2.2. Membership requires the conclusion for every completion. -/
-def forcing (t v J : ℕ) (goal : Family n k → Prop) : Set (Family n k) :=
-  {Q | IsPacking t Q ∧ J * delta (t-1) Q ≤ n ∧
-    ∀ D, IsDesign t v D → Q ⊆ D → goal D}
-
-/-- The law is allowed to depend on the prohibited family C. -/
-def ForcingLaws (t v J K : ℕ) (goal : Family n k → Prop) : Prop :=
-  ∀ C : Family n k, K * delta 1 C ≤ n ^ (k-1) →
-    ∃ S : Finset (Family n k), ∃ w : S → ℝ,
-      (∀ i, 0 < w i) ∧ (∑ i, w i = 1) ∧
-      (∀ i : S, i.val ∈ forcing t v J goal ∧ Disjoint i.val C) ∧
-      (∀ T : Family n k, (((2 * (J * n ^ d k t)) ^ T.card : ℕ) : ℝ) *
-        (∑ i : S with T ⊆ i.val, w i) ≤ 1)
-
 /-- Paper II (1.4). The quotients are integers on the admissible orders. -/
 def classes (n k t v : ℕ) := (v * (n-1).choose (t-1)) / (k-1).choose (t-1)
 def blocks (n k t v : ℕ) := v * N n t / b k t
@@ -178,18 +164,6 @@ def blocks (n k t v : ℕ) := v * N n t / b k t
 def Many (t v : ℕ) (γ : ℝ) (D : Family n k) : Prop :=
   ResolvableDesign t v D ∧
   (classes n k t v : ℝ) ^ ((1 - γ) * blocks n k t v : ℝ) ≤ (resolutionCount D : ℝ)
-
-/-- At strength ≥ 2, supply the forcing laws at the value of J returned by
-Paper I, and then choose K. This is the schedule step of Section 2.2. -/
-def ScheduledResolutions : Prop :=
-  ∀ k t h : ℕ, k > t → t ≥ 2 → h ≥ 1 →
-  ∀ γ : ℝ, 0 < γ → γ < 1 →
-    ∃ J : ℕ, J ≥ 2 ∧ ∀ K u : ℕ, K ≥ 1 → u ≥ 1 →
-      ∃ n₀ : ℕ, n₀ ≥ k ∧ ∀ n ≥ n₀, k ∣ n →
-        ∀ a : Schedule h, Valid n k t a →
-        ∀ F : Family n k, J * K * delta t F ≤ B n k t →
-        (∀ i, ForcingLaws t (step a i) J K (Many (n := n) (k := k) t (step a i) γ)) →
-        ∃ Φ : Rules n k a, Except u F (Success t a (fun i => Many t (step a i) γ) Φ)
 
 /-- Paper II, Proposition 2. The weights run over the positive support.
 The last clause is required of every design containing each outcome. -/
@@ -299,10 +273,10 @@ def SharpThreshold : Prop :=
       Crossing k t h (fun n v => k ∣ n ∧ Admissible n k t v)
         (fun v => Contains t v γ strong)
 
-theorem applyLemmaI2 : Prescribing → ScheduledResolutions := by
+theorem propositionTwo : PropositionTwo := by
   sorry
 
-theorem theoremOne : Prescribing → PropositionTwo → ResolvableMain := by
+theorem theoremOne : Prescribing → ResolvableMain := by
   sorry
 
 theorem corollaryThree : ResolvableMain → Window ∧ SharpThreshold := by
